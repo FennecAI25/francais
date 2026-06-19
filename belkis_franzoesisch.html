@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belkis – Französisch Prüfung 24.06 🎯</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pink:#C0392B;
+  --pink-light:#FBEAEA;
+  --pink-mid:#F0B8B8;
+  --green:#1D9E75;
+  --green-light:#E8F7F2;
+  --amber:#C97A1A;
+  --amber-light:#FDF3E3;
+  --red-light:#FCEAEA;
+  --red:#B83030;
+  --blue-light:#E8F1FB;
+  --blue:#1A5FAD;
+  --bg:#FAF9F7;
+  --card:#FFFFFF;
+  --border:rgba(0,0,0,0.09);
+  --text:#1A1A1A;
+  --muted:#666;
+  --r:14px;
+  --r-sm:9px;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;min-height:100vh}
+
+.header{background:var(--pink);color:white;padding:18px 16px 14px;position:sticky;top:0;z-index:100}
+.header-inner{max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.header h1{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.header p{font-size:12px;opacity:.85;margin-top:2px}
+.badge-days{background:white;color:var(--pink);font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px}
+
+.tabs{background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:61px;z-index:90;display:flex}
+.tab{flex:1;padding:12px 4px;font-size:13px;font-weight:500;border:none;background:none;color:var(--muted);cursor:pointer;border-bottom:2.5px solid transparent;transition:all .15s}
+.tab.active{color:var(--pink);border-bottom-color:var(--pink)}
+
+.section{display:none;max-width:520px;margin:0 auto;padding:14px 14px 40px}
+.section.active{display:block}
+
+.info-box{background:var(--pink-light);border-radius:var(--r-sm);padding:10px 13px;font-size:13px;color:#8B2D2D;margin-bottom:14px;line-height:1.5}
+
+.day-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:13px;margin-bottom:9px}
+.day-header{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.day-title{font-size:13px;font-weight:600}
+.badge{font-size:10px;font-weight:600;padding:3px 8px;border-radius:6px;flex-shrink:0}
+.b-red{background:var(--red-light);color:var(--red)}
+.b-amber{background:var(--amber-light);color:var(--amber)}
+.b-blue{background:var(--blue-light);color:var(--blue)}
+.b-green{background:var(--green-light);color:#1A7A58}
+.task-list{list-style:none}
+.task-list li{font-size:12.5px;color:var(--muted);padding:3px 0 3px 14px;position:relative;line-height:1.4}
+.task-list li::before{content:"›";position:absolute;left:0;color:var(--pink-mid)}
+.pause-line{font-size:11px;color:var(--muted);text-align:center;padding:6px 0 2px;border-top:1px dashed var(--border);margin-top:7px}
+
+.gram-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:13px;margin-bottom:9px}
+.gram-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.gram-title{font-size:13px;font-weight:600}
+.stars{font-size:12px}
+.gram-rule{font-size:12.5px;color:var(--muted);margin-bottom:5px;line-height:1.5}
+.gram-rule strong{color:var(--text)}
+.gram-ex{display:block;font-size:12px;color:#0C5A3A;background:var(--green-light);padding:6px 10px;border-radius:var(--r-sm);margin-bottom:5px;font-style:italic;line-height:1.4}
+.warn{display:block;font-size:12px;color:#8B2D2D;background:var(--pink-light);padding:6px 10px;border-radius:var(--r-sm);margin-bottom:5px;line-height:1.4}
+code{background:#F0EEE8;padding:2px 6px;border-radius:4px;font-size:11px;color:#444}
+
+/* LESETEXT */
+.lesetext{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:9px;font-size:12.5px;line-height:1.7;color:var(--text)}
+.lesetext h3{font-size:13px;font-weight:700;margin-bottom:8px;color:var(--pink)}
+.lesetext p{margin-bottom:8px}
+.lesetext .fragen{margin-top:12px;border-top:1px dashed var(--border);padding-top:10px}
+.lesetext .frage{margin-bottom:8px;font-size:12px;color:var(--muted)}
+.lesetext .antwort{font-size:12px;color:#0C5A3A;background:var(--green-light);padding:5px 9px;border-radius:6px;margin-top:3px;display:none;cursor:default}
+.btn-show{font-size:11px;color:var(--pink);border:1px solid var(--pink-mid);background:none;border-radius:6px;padding:3px 8px;cursor:pointer;margin-top:3px}
+
+.voc-section-title{font-size:13px;font-weight:600;margin:16px 0 9px}
+.voc-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px}
+.voc-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r-sm);padding:8px 10px;cursor:pointer}
+.voc-en{font-size:12.5px;font-weight:600}
+.voc-de{font-size:11px;color:var(--muted);margin-top:1px}
+
+.quiz-topbar{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:7px;font-weight:500}
+.quiz-bar-wrap{height:5px;background:#eee;border-radius:3px;margin-bottom:13px}
+.quiz-bar-fill{height:100%;background:var(--pink);border-radius:3px;transition:width .3s}
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:15px}
+.q-type{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.q-text{font-size:14px;font-weight:600;margin-bottom:13px;line-height:1.5}
+.q-opts{display:flex;flex-direction:column;gap:8px}
+.q-opt{padding:11px 13px;border:1px solid var(--border);border-radius:var(--r-sm);font-size:13px;color:var(--text);cursor:pointer;background:var(--card);text-align:left;transition:all .12s;line-height:1.4}
+.q-opt:hover:not(:disabled){background:var(--bg);border-color:#bbb}
+.q-opt.correct{background:var(--green-light);border-color:var(--green);color:#0C5A3A;font-weight:500}
+.q-opt.wrong{background:var(--red-light);border-color:var(--red);color:var(--red)}
+.q-opt.show-ok{background:var(--green-light);border-color:var(--green);color:#0C5A3A}
+.fb{font-size:12.5px;margin-top:9px;padding:8px 11px;border-radius:var(--r-sm);line-height:1.5}
+.fb-ok{background:var(--green-light);color:#0C5A3A}
+.fb-err{background:var(--red-light);color:var(--red)}
+.btn-next{width:100%;margin-top:10px;padding:11px;font-size:13px;font-weight:600;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--card);cursor:pointer;color:var(--text);transition:background .12s}
+.btn-next:hover{background:var(--bg)}
+.result-box{text-align:center;padding:28px 14px}
+.result-emoji{font-size:52px;margin-bottom:10px}
+.result-score{font-size:30px;font-weight:700;color:var(--pink);margin-bottom:6px}
+.result-msg{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.6}
+.btn-restart{padding:11px 28px;font-size:13px;font-weight:600;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--card);cursor:pointer;color:var(--text)}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div>
+      <h1>🇫🇷 Französisch Prüfung</h1>
+      <p>Belkis · Unité 1 · Gymnasium Bayern · 7. Klasse</p>
+    </div>
+    <div class="badge-days" id="days-badge">? Tage</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('plan',this)">📅 Lernplan</button>
+  <button class="tab" onclick="showTab('summary',this)">📖 Grammatik</button>
+  <button class="tab" onclick="showTab('voc',this)">🔤 Vokabeln</button>
+  <button class="tab" onclick="showTab('lese',this)">📄 Lesetext</button>
+  <button class="tab" onclick="showTab('quiz',this)">🎯 Quiz</button>
+</div>
+
+<!-- ===== LERNPLAN ===== -->
+<div id="tab-plan" class="section active">
+  <div class="info-box">⚡ Prüfung am <strong>24.06.2026</strong> — täglich 45 Min reicht! Blöcke 25 Min, dann 5 Min Pause. Tu peux le faire! 💪</div>
+
+  <div class="day-card">
+    <div class="day-header"><span class="badge b-red">Fr 20.6</span><span class="day-title">🔥 Verneinung ne...pas / ne...plus / ne...rien</span></div>
+    <ul class="task-list">
+      <li>Grammatik-Tab: Karte „Verneinung (ne...pas)" lesen</li>
+      <li>Regel lernen: ne VOR Verb, pas NACH Verb</li>
+      <li>5 Sätze verneinen üben (z.B. Je mange → Je ne mange pas)</li>
+      <li>Quiz-Tab: erste 5 Fragen machen</li>
+    </ul>
+    <div class="pause-line">☕ 5 Min Pause nach 25 Min</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><span class="badge b-red">Sa 21.6</span><span class="day-title">🔥 Verneinung ne...personne / rien ne... / personne ne...</span></div>
+    <ul class="task-list">
+      <li>Grammatik-Tab: Karte „ne...personne" und „rien/personne als Subjekt"</li>
+      <li>Wichtig: personne steht NACH Participe passé!</li>
+      <li>Wiederholung: ne...pas von gestern</li>
+      <li>Quiz-Tab: Verneinungs-Fragen</li>
+    </ul>
+    <div class="pause-line">☕ 5 Min Pause</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><span class="badge b-red">So 22.6</span><span class="day-title">🔥 Infinitivanschlüsse ∅ / de / à</span></div>
+    <ul class="task-list">
+      <li>Grammatik-Tab: Karte „Infinitivanschlüsse" lesen</li>
+      <li>Die 3 Gruppen auswendig lernen (welches Verb → welcher Anschluss)</li>
+      <li>5 Sätze mit Infinitivanschluss bilden</li>
+      <li>Quiz-Tab: Infinitiv-Fragen</li>
+    </ul>
+    <div class="pause-line">☕ 5 Min Pause</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><span class="badge b-amber">Mo 23.6</span><span class="day-title">📝 Conjugaison + Vokabeln + Lesetext</span></div>
+    <ul class="task-list">
+      <li>Vokabeln-Tab: alle Karten einmal durchgehen</li>
+      <li>Lesetext-Tab: Text lesen + Fragen beantworten</li>
+      <li>Unregelmäßige Verben: croire, rire, offrir, servir üben</li>
+      <li>Quiz komplett durchspielen — Ziel: 80%!</li>
+    </ul>
+    <div class="pause-line">☕ 2× Pause</div>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><span class="badge b-green">Di 23.6 Abend</span><span class="day-title">😴 Leichter Abend</span></div>
+    <ul class="task-list">
+      <li>Nur Grammatik-Tab kurz durchlesen (20 Min)</li>
+      <li>Kein neues Thema mehr!</li>
+      <li>Früh schlafen — sehr wichtig!</li>
+    </ul>
+  </div>
+
+  <div class="day-card">
+    <div class="day-header"><span class="badge b-red">Mi 24.6 🎯</span><span class="day-title">✅ Prüfungstag!</span></div>
+    <ul class="task-list">
+      <li>Gut frühstücken, keine Panik</li>
+      <li>Alle Aufgaben ZUERST komplett lesen</li>
+      <li>Verneinung: ne VOR Verb nicht vergessen!</li>
+      <li>Infinitiv: welches Verb → ∅, de oder à?</li>
+      <li>Tu vas y arriver! 💪</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== GRAMMATIK ===== -->
+<div id="tab-summary" class="section">
+  <div class="info-box">⭐⭐⭐ = kommt fast sicher in der Prüfung!</div>
+
+  <div class="gram-card">
+    <div class="gram-header"><span class="gram-title">Verneinung: ne ... pas / plus / jamais</span><span class="stars">⭐⭐⭐</span></div>
+    <div class="gram-rule">Bildung: <code>ne (n') + Verb + pas/plus/jamais</code></div>
+    <div class="gram-rule"><strong>ne</strong> steht VOR dem Verb · <strong>pas</strong> steht NACH dem Verb</div>
+    <div class="gram-rule">Vor Vokal: <strong>n'</strong> statt ne</div>
+    <span class="gram-ex">Je mange. → Je ne mange pas. (Ich esse nicht.)</span>
+    <span class="gram-ex">Il aime le foot. → Il n'aime plus le foot. (Er mag nicht mehr...)</span>
+    <span class="gram-ex">Elle sort. → Elle ne sort jamais. (Sie geht nie aus.)</span>
+    <span class="warn">⚠️ Im Passé composé: ne + avoir/être + pas + Participe passé<br>Je n'ai pas mangé. ✅ (nicht: Je n'ai mangé pas ❌)</span>
+  </div>
+
+  <div class="gram-card">
+    <div class="gram-header"><span class="gram-title">Verneinung: ne ... rien / ne ... personne</span><span class="stars">⭐⭐⭐</span></div>
+    <div class="gram-rule"><strong>ne...rien</strong> = nichts · <strong>ne...personne</strong> = niemanden</div>
+    <div class="gram-rule">Als Objekt: <code>ne + Verb + rien/personne</code></div>
+    <span class="gram-ex">Je ne vois rien. (Ich sehe nichts.)</span>
+    <span class="gram-ex">Je ne vois personne. (Ich sehe niemanden.)</span>
+    <span class="warn">⚠️ Im Passé composé: rien steht VOR dem Participe, personne DANACH!<br>Je n'ai rien vu. ✅ · Je n'ai vu personne. ✅</span>
+    <div class="gram-rule" style="margin-top:6px"><strong>Verstärken mit du tout:</strong></div>
+    <span class="gram-ex">Je n'ai rien compris du tout. (Ich habe überhaupt nichts verstanden.)</span>
+  </div>
+
+  <div class="gram-card">
+    <div class="gram-header"><span class="gram-title">rien ne... / personne ne... (als Subjekt)</span><span class="stars">⭐⭐⭐</span></div>
+    <div class="gram-rule">Wenn rien/personne das <strong>Subjekt</strong> sind, stehen sie <strong>VOR dem Verb</strong>. Kein pas!</div>
+    <span class="gram-ex">Rien ne marche aujourd'hui. (Nichts klappt heute.)</span>
+    <span class="gram-ex">Personne ne m'aide. (Niemand hilft mir.)</span>
+    <span class="gram-ex">Personne ne vient. (Niemand kommt.)</span>
+    <span class="warn">⚠️ Als Subjekt: KEIN pas! Rien ne... ✅ / Rien ne...pas ❌</span>
+  </div>
+
+  <div class="gram-card">
+    <div class="gram-header"><span class="gram-title">Infinitivanschlüsse: ∅ / de / à</span><span class="stars">⭐⭐⭐</span></div>
+    <div class="gram-rule"><strong>① Ohne Anschluss (∅):</strong> aimer, détester, vouloir, pouvoir, devoir, aller, faire, il faut</div>
+    <span class="gram-ex">Il aime nager. · Nous voulons aller à la piscine.</span>
+    <div class="gram-rule" style="margin-top:6px"><strong>② Mit „de":</strong> avoir envie de, oublier de, essayer de, finir de, décider de, refuser de, avoir besoin de</div>
+    <span class="gram-ex">Tu as oublié de faire tes devoirs? · J'ai essayé de les faire.</span>
+    <div class="gram-rule" style="margin-top:6px"><strong>③ Mit „à":</strong> aider à, commencer à, réussir à, continuer à, apprendre à</div>
+    <span class="gram-ex">Mon ami m'a aidé à faire mes devoirs.</span>
+    <span class="gram-ex">Il a commencé à pleuvoir.</span>
+    <span class="warn">⚠️ Merkhilfe: de = Verben mit Aufhören/Vergessen/Versuchen · à = Verben mit Helfen/Beginnen</span>
+  </div>
+
+  <div class="gram-card">
+    <div class="gram-header"><span class="gram-title">Conjugaison – Unregelmäßige Verben</span><span class="stars">⭐⭐⭐</span></div>
+    <div class="gram-rule"><strong>croire</strong> (glauben): je crois, tu crois, il croit, nous croyons, vous croyez, ils croient · P.P.: cru</div>
+    <div class="gram-rule"><strong>rire</strong> (lachen): je ris, tu ris, il rit, nous rions, vous riez, ils rient · P.P.: ri</div>
+    <div class="gram-rule"><strong>offrir</strong> (schenken): je offre, nous offrons · P.P.: offert (wie ouvrir)</div>
+    <div class="gram-rule"><strong>servir</strong> (dienen/nützen): je sers, nous servons · P.P.: servi (wie dormir)</div>
+    <div class="gram-rule"><strong>revenir</strong> (zurückkommen): wie venir → je reviens, nous revenons · P.P.: revenu(e) (mit être!)</div>
+    <div class="gram-rule"><strong>changer/partager</strong>: nous changeons / nous partageons (e vor ons!)</div>
+  </div>
+
+  <div class="gram-card">
+    <div class="gram-header"><span class="gram-title">Kurzantworten ohne „ne"</span><span class="stars">⭐⭐</span></div>
+    <div class="gram-rule">In der gesprochenen Sprache fällt <strong>ne</strong> oft weg:</div>
+    <span class="gram-ex">Tu as vu quelqu'un? – Non. Personne! (Nein. Niemanden!)</span>
+    <span class="gram-ex">Tu as mangé? – Pas encore! (Noch nicht!)</span>
+    <span class="gram-ex">Moi non plus! (Ich auch nicht!) · Moi si! (Ich schon!)</span>
+    <span class="gram-ex">Jamais! (Nie!) · Pas du tout! (Überhaupt nicht!)</span>
+  </div>
+</div>
+
+<!-- ===== VOKABELN ===== -->
+<div id="tab-voc" class="section">
+  <div class="info-box">Tippe auf eine Karte um die Übersetzung zu sehen! 👆</div>
+
+  <div class="voc-section-title">🎯 Wichtigste Vokabeln Unité 1</div>
+  <div class="voc-grid" id="voc-main"></div>
+
+  <div class="voc-section-title">🔴 Verneinung – Ausdrücke</div>
+  <div class="voc-grid" id="voc-neg"></div>
+
+  <div class="voc-section-title">🟠 Infinitivanschluss – Verben</div>
+  <div class="voc-grid" id="voc-inf"></div>
+</div>
+
+<!-- ===== LESETEXT ===== -->
+<div id="tab-lese" class="section">
+  <div class="info-box">📄 Übe den Lesetext! Lies ihn durch, dann beantworte die Fragen. Tippe auf „Antwort zeigen" zum Vergleichen.</div>
+
+  <div class="lesetext">
+    <h3>JR – profession street-artist</h3>
+    <p><strong>Mais qui est donc JR ?</strong><br>
+    JR est un artiste français connu dans le monde entier. Il est né à Paris en 1983. JR n'est pas son vrai nom mais un pseudonyme car il veut rester anonyme. Il a grandi en banlieue parisienne et commence à faire des graffitis vers 14 ans. Aujourd'hui, c'est un artiste très reconnu qui n'aime pas exposer dans les galeries et les musées mais préfère montrer ses collages photographiques monumentaux dans la rue ! Son but : attirer l'attention de gens qui n'aiment pas aller au musée. Il vit à Paris et à New York et quinze personnes travaillent aujourd'hui pour lui dans son atelier !</p>
+    <p><strong>JR efface ... la pyramide !</strong><br>
+    La pyramide en verre du musée du Louvre est un des symboles les plus connus de la capitale française. Et JR l'a tout simplement fait disparaître pendant un mois ! Comment ? En utilisant la technique du trompe-l'œil. Il a fait des photos géantes en noir et blanc du musée du Louvre qu'il a ensuite « collées » sur la façade de la pyramide. Et voilà, plus de pyramide ! Cela paraît simple mais c'est beaucoup de travail et de technique. Son collage au Louvre a été un véritable succès.</p>
+    <p><strong>JR est partout !</strong><br>
+    JR travaille dans le monde entier : en Israël, au Brésil, à Berlin ou encore à New York. C'est un street-artist très actif. En 2016, il a aussi travaillé pour les Jeux Olympiques de Rio.</p>
+
+    <div class="fragen">
+      <strong style="font-size:13px">📝 Fragen zum Text:</strong><br><br>
+
+      <div class="frage">1. À quel âge est-ce que JR a commencé à faire de l'art ?
+        <br><button class="btn-show" onclick="toggle(this)">Antwort zeigen</button>
+        <div class="antwort">Il a commencé à faire de l'art (des graffitis) vers 14 ans.</div>
+      </div>
+
+      <div class="frage">2. Avec combien de personnes travaille JR ?
+        <br><button class="btn-show" onclick="toggle(this)">Antwort zeigen</button>
+        <div class="antwort">Quinze personnes travaillent pour lui dans son atelier.</div>
+      </div>
+
+      <div class="frage">3. Où est-ce qu'il préfère exposer ?
+        <br><button class="btn-show" onclick="toggle(this)">Antwort zeigen</button>
+        <div class="antwort">Il préfère montrer ses œuvres dans la rue (pas dans les galeries ou les musées).</div>
+      </div>
+
+      <div class="frage">4. Comment s'appelle la technique que JR a utilisée pour faire disparaître la pyramide du Louvre ?
+        <br><button class="btn-show" onclick="toggle(this)">Antwort zeigen</button>
+        <div class="antwort">Il a utilisé la technique du trompe-l'œil.</div>
+      </div>
+
+      <div class="frage" style="margin-top:10px"><strong>Vrai ou faux?</strong><br><br>
+        1. JR n'a pas grandi près de Paris.
+        <br><button class="btn-show" onclick="toggle(this)">Antwort zeigen</button>
+        <div class="antwort">FAUX – Il a grandi en banlieue parisienne (in der Pariser Vorstadt).</div>
+      </div>
+
+      <div class="frage">2. Le musée de JR, c'est la rue.
+        <br><button class="btn-show" onclick="toggle(this)">Antwort zeigen</button>
+        <div class="antwort">VRAI – Il préfère montrer ses œuvres dans la rue.</div>
+      </div>
+
+      <div class="frage">3. L'artiste JR travaille seul dans son atelier.
+        <br><button class="btn-show" onclick="toggle(this)">Antwort zeigen</button>
+        <div class="antwort">FAUX – Quinze personnes travaillent pour lui.</div>
+      </div>
+
+      <div class="frage">4. JR a fait disparaître la pyramide du Louvre avec des photos.
+        <br><button class="btn-show" onclick="toggle(this)">Antwort zeigen</button>
+        <div class="antwort">VRAI – Il a collé des photos géantes sur la façade de la pyramide.</div>
+      </div>
+
+      <div class="frage">5. JR voulait que les touristes voient enfin la pyramide.
+        <br><button class="btn-show" onclick="toggle(this)">Antwort zeigen</button>
+        <div class="antwort">VRAI – Il voulait que les gens cherchent la pyramide (et la regardent vraiment).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div id="tab-quiz" class="section">
+  <div class="quiz-topbar">
+    <span id="q-counter">Frage 1 / 25</span>
+    <span id="q-score">✓ 0 &nbsp; ✗ 0</span>
+  </div>
+  <div class="quiz-bar-wrap"><div class="quiz-bar-fill" id="q-fill" style="width:0%"></div></div>
+  <div id="quiz-area"></div>
+</div>
+
+<script>
+// Tage bis Prüfung
+const exam = new Date('2026-06-24');
+const today = new Date();
+const diff = Math.max(0, Math.ceil((exam - today) / (1000*60*60*24)));
+document.getElementById('days-badge').textContent = diff + (diff===1?' Tag':' Tage');
+
+// Tabs
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Lesetext Antworten
+function toggle(btn) {
+  const ans = btn.nextElementSibling;
+  const shown = ans.style.display === 'block';
+  ans.style.display = shown ? 'none' : 'block';
+  btn.textContent = shown ? 'Antwort zeigen' : 'Ausblenden';
+}
+
+// Vokabeln
+const mainVoc = [
+  ['être motivé(e)','motiviert sein'],['un rêve','ein Traum'],
+  ['la rentrée','Schuljahresbeginn'],['un concours','ein Wettbewerb'],
+  ['un stage','ein Kurs/Praktikum'],['réussir','Erfolg haben'],
+  ['un succès','ein Erfolg'],['créer','gründen/erschaffen'],
+  ['un projet','ein Projekt'],['réaliser','verwirklichen'],
+  ['partager','teilen'],['motiver qn','jdn. motivieren'],
+  ['croire','glauben'],['offrir','schenken/anbieten'],
+  ['rire','lachen'],['s\'occuper de','sich kümmern um'],
+  ['imaginer','sich vorstellen'],['risquer de faire','Gefahr laufen zu'],
+  ['arrêter de faire','aufhören zu tun'],['à mon avis','meiner Meinung nach'],
+];
+const negVoc = [
+  ['ne...pas','nicht'],['ne...plus','nicht mehr'],
+  ['ne...jamais','nie'],['ne...rien','nichts'],
+  ['ne...personne','niemanden'],['rien ne...','nichts (Subjekt)'],
+  ['personne ne...','niemand (Subjekt)'],['pas du tout','überhaupt nicht'],
+  ['moi non plus','ich auch nicht'],['moi si','ich schon'],
+];
+const infVoc = [
+  ['aimer ∅ faire','mögen, etw. zu tun'],['vouloir ∅ faire','wollen'],
+  ['pouvoir ∅ faire','können'],['il faut ∅ faire','man muss'],
+  ['oublier de faire','vergessen zu tun'],['essayer de faire','versuchen zu tun'],
+  ['finir de faire','aufhören zu tun'],['avoir envie de','Lust haben zu'],
+  ['aider à faire','helfen zu tun'],['commencer à faire','anfangen zu tun'],
+  ['réussir à faire','es schaffen zu tun'],['continuer à faire','weiter... tun'],
+];
+
+function buildVoc(arr, id) {
+  const el = document.getElementById(id);
+  arr.forEach(([fr, de]) => {
+    const div = document.createElement('div');
+    div.className = 'voc-item';
+    div.innerHTML = `<div class="voc-en">${fr}</div><div class="voc-de" style="display:none;color:#1A7A58;font-weight:500">${de}</div>`;
+    let shown = false;
+    div.onclick = () => {
+      shown = !shown;
+      div.querySelector('.voc-de').style.display = shown ? 'block' : 'none';
+      div.querySelector('.voc-en').style.opacity = shown ? '0.5' : '1';
+    };
+    el.appendChild(div);
+  });
+}
+buildVoc(mainVoc, 'voc-main');
+buildVoc(negVoc, 'voc-neg');
+buildVoc(infVoc, 'voc-inf');
+
+// Quiz
+const questions = [
+  {type:'Verneinung',q:'Wo steht „ne" in einem verneinten Satz?',opts:['nach dem Verb','vor dem Verb','am Satzende','vor dem Subjekt'],ans:1,exp:'ne steht IMMER vor dem Verb (oder davor wenn Vokal → n\')'},
+  {type:'Verneinung',q:'Verneinte diesen Satz: „Je mange une pizza."',opts:['Je mange ne pas une pizza.','Je ne mange pas une pizza.','Je ne pas mange une pizza.','Je mange pas une pizza.'],ans:1,exp:'Richtig: ne VOR Verb, pas NACH Verb → Je ne mange pas une pizza.'},
+  {type:'Verneinung',q:'Vor einem Vokal schreibt man...',opts:['ne','n\'','pas','non'],ans:1,exp:'Vor Vokal: ne → n\' (Elision). z.B. Il n\'aime pas...'},
+  {type:'Verneinung',q:'„Ich sehe nichts." auf Französisch:',opts:['Je ne vois personne.','Je vois rien.','Je ne vois rien.','Rien je vois.'],ans:2,exp:'ne...rien = nichts. Je ne vois rien. (ne VOR Verb, rien NACH Verb)'},
+  {type:'Verneinung',q:'„Ich sehe niemanden." auf Französisch:',opts:['Je ne vois rien.','Je ne vois personne.','Personne ne vois.','Je vois personne pas.'],ans:1,exp:'ne...personne = niemanden (Objekt). Je ne vois personne.'},
+  {type:'Verneinung',q:'Im Passé composé: Wo steht „rien"?',opts:['nach dem Participe passé','vor dem Participe passé','vor avoir/être','am Satzende'],ans:1,exp:'rien steht VOR dem Participe passé: Je n\'ai rien vu. ✅'},
+  {type:'Verneinung',q:'Im Passé composé: Wo steht „personne"?',opts:['vor dem Participe passé','nach dem Participe passé','vor avoir','egal'],ans:1,exp:'personne steht NACH dem Participe passé: Je n\'ai vu personne. ✅'},
+  {type:'Verneinung',q:'„Niemand hilft mir." → rien/personne als Subjekt:',opts:['Je ne vois personne.','Personne ne m\'aide.','Ne personne m\'aide.','Personne m\'aide pas.'],ans:1,exp:'Als Subjekt: Personne ne... (steht vor dem Verb, kein pas!)'},
+  {type:'Verneinung',q:'„Nichts klappt." auf Französisch:',opts:['Ne rien marche.','Rien marche pas.','Rien ne marche.','Je ne fais rien.'],ans:2,exp:'Als Subjekt: Rien ne marche. (Rien vor dem Verb, ne danach, kein pas!)'},
+  {type:'Verneinung',q:'Was bedeutet „ne...plus"?',opts:['noch nicht','nie','nicht mehr','auch nicht'],ans:2,exp:'ne...plus = nicht mehr (Il n\'aime plus le foot.)'},
+  {type:'Verneinung',q:'Was bedeutet „ne...jamais"?',opts:['nicht mehr','nie','niemand','nichts'],ans:1,exp:'ne...jamais = nie (Elle ne sort jamais.)'},
+  {type:'Verneinung',q:'„Ich mag Fußball auch nicht." auf Französisch:',opts:['Je n\'aime pas le foot aussi.','Je n\'aime pas le foot non plus.','Moi non plus foot.','Je pas aime le foot.'],ans:1,exp:'„auch nicht" = ne...pas non plus → Je n\'aime pas le foot non plus.'},
+  {type:'Infinitiv',q:'Welchen Anschluss braucht „aimer"?',opts:['de','à','∅ (keinen)','que'],ans:2,exp:'aimer gehört zur Gruppe ohne Anschluss: Il aime nager. (direkt Infinitiv)'},
+  {type:'Infinitiv',q:'Welchen Anschluss braucht „oublier"?',opts:['∅','à','de','pour'],ans:2,exp:'oublier DE faire: Tu as oublié de faire tes devoirs?'},
+  {type:'Infinitiv',q:'Welchen Anschluss braucht „aider"?',opts:['de','∅','à','que'],ans:2,exp:'aider À faire: Mon ami m\'a aidé à faire mes devoirs.'},
+  {type:'Infinitiv',q:'Welchen Anschluss braucht „commencer"?',opts:['de','à','∅','avec'],ans:1,exp:'commencer À faire: Il a commencé à pleuvoir.'},
+  {type:'Infinitiv',q:'Welchen Anschluss braucht „vouloir"?',opts:['de','à','∅ (keinen)','pour'],ans:2,exp:'vouloir gehört zur Gruppe ohne Anschluss: Nous voulons aller à la piscine.'},
+  {type:'Infinitiv',q:'Welchen Anschluss braucht „essayer"?',opts:['∅','à','de','en'],ans:2,exp:'essayer DE faire: J\'ai essayé de les faire.'},
+  {type:'Conjugaison',q:'„croire" – wie lautet „nous" ?',opts:['nous croyons','nous croions','nous croisons','nous croyez'],ans:0,exp:'croire: nous croyons (Stamm croi- + y vor -ons)'},
+  {type:'Conjugaison',q:'„rire" – wie lautet „ils" ?',opts:['ils rient','ils risent','ils rirent','ils rient pas'],ans:0,exp:'rire: ils rient (Stamm ri- + ent)'},
+  {type:'Conjugaison',q:'Was ist der Participe passé von „offrir"?',opts:['offri','offert','offré','offrir'],ans:1,exp:'offrir → offert (unregelmäßig, wie ouvrir → ouvert)'},
+  {type:'Conjugaison',q:'„revenir" wird konjugiert wie...',opts:['finir','dormir','venir','changer'],ans:2,exp:'revenir wird konjugiert wie venir: je reviens, nous revenons. Hilfsverb: être!'},
+  {type:'Lesetext',q:'Warum nennt sich der Künstler JR und nicht seinen echten Namen?',opts:['Er mag seinen echten Namen nicht.','Er will anonym bleiben.','Er ist kein richtiger Künstler.','JR ist sein Vorname.'],ans:1,exp:'Er will anonym bleiben: „JR n\'est pas son vrai nom mais un pseudonyme car il veut rester anonyme."'},
+  {type:'Lesetext',q:'Welche Technik verwendete JR, um die Pyramide verschwinden zu lassen?',opts:['er hat sie abgerissen','er hat sie bemalt','die Technik des trompe-l\'œil','er hat sie verkleidet'],ans:2,exp:'Il a utilisé la technique du trompe-l\'œil – Fotos auf die Fassade geklebt.'},
+  {type:'Lesetext',q:'Wie viele Personen arbeiten für JR?',opts:['5','10','15','20'],ans:2,exp:'Quinze (15) personnes travaillent aujourd\'hui pour lui dans son atelier.'},
+];
+
+let cur=0, correct=0, wrong=0, answered=false;
+document.getElementById('q-counter').textContent = `Frage 1 / ${questions.length}`;
+
+function renderQ() {
+  if (cur >= questions.length) {
+    const pct = Math.round(correct / questions.length * 100);
+    const emoji = pct>=80?'🎉':pct>=60?'💪':'📚';
+    const msg = pct>=80?'Super Belkis! Tu es prête! 🌟':pct>=60?'Très bien! Regarde encore les erreurs.':'Continue à pratiquer – tu vas y arriver!';
+    document.getElementById('quiz-area').innerHTML = `
+      <div class="result-box">
+        <div class="result-emoji">${emoji}</div>
+        <div class="result-score">${correct} / ${questions.length}</div>
+        <div class="result-msg">${msg}<br><small style="font-size:11px">${pct}% richtig</small></div>
+        <button class="btn-restart" onclick="restartQuiz()">Nochmal versuchen ↺</button>
+      </div>`;
+    document.getElementById('q-fill').style.width = '100%';
+    return;
+  }
+  const q = questions[cur];
+  answered = false;
+  document.getElementById('q-counter').textContent = `Frage ${cur+1} / ${questions.length}`;
+  document.getElementById('q-score').textContent = `✓ ${correct}   ✗ ${wrong}`;
+  document.getElementById('q-fill').style.width = (cur / questions.length * 100) + '%';
+  document.getElementById('quiz-area').innerHTML = `
+    <div class="q-card">
+      <div class="q-type">${q.type}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="q-opts">${q.opts.map((o,i)=>`<button class="q-opt" id="opt${i}" onclick="pick(${i})">${o}</button>`).join('')}</div>
+      <div id="fb"></div>
+      <button class="btn-next" id="btn-next" onclick="nextQ()" style="display:none">Nächste Frage →</button>
+    </div>`;
+}
+
+function pick(i) {
+  if (answered) return;
+  answered = true;
+  const q = questions[cur];
+  document.querySelectorAll('.q-opt').forEach(b => b.disabled = true);
+  if (i === q.ans) {
+    document.getElementById('opt'+i).classList.add('correct');
+    correct++;
+    document.getElementById('fb').innerHTML = `<div class="fb fb-ok">✓ Richtig! ${q.exp}</div>`;
+  } else {
+    document.getElementById('opt'+i).classList.add('wrong');
+    document.getElementById('opt'+q.ans).classList.add('show-ok');
+    wrong++;
+    document.getElementById('fb').innerHTML = `<div class="fb fb-err">✗ Leider falsch. ${q.exp}</div>`;
+  }
+  document.getElementById('q-score').textContent = `✓ ${correct}   ✗ ${wrong}`;
+  document.getElementById('btn-next').style.display = 'block';
+}
+
+function nextQ() { cur++; renderQ(); }
+function restartQuiz() { cur=0; correct=0; wrong=0; renderQ(); }
+renderQ();
+</script>
+</body>
+</html>
